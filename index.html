@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ИнфоТренажёр — ОГЭ и ЕГЭ</title>
+<style>
+:root{color-scheme:light;--bg:#f4f8ff;--panel:rgba(255,255,255,.76);--panel2:#fff;--text:#17233d;--muted:#66748f;--accent:#5578e8;--accent2:#22b8a5;--line:rgba(123,148,190,.22);--red:#df5870;--yellow:#f2b84b;--shadow:0 18px 50px rgba(67,94,145,.10)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 4%,rgba(145,190,255,.34),transparent 30%),radial-gradient(ellipse at 88% 16%,rgba(204,184,255,.34),transparent 28%),radial-gradient(ellipse at 72% 88%,rgba(164,235,224,.24),transparent 30%),var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,Segoe UI,Arial,sans-serif;position:relative;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.28;z-index:-1;background-image:linear-gradient(rgba(107,139,194,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(107,139,194,.10) 1px,transparent 1px);background-size:38px 38px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
+body:after{content:"{ }   01   < />   1010   +   ⌘";position:fixed;right:-30px;bottom:25px;pointer-events:none;z-index:-1;color:rgba(91,124,187,.09);font:800 clamp(22px,4vw,48px)/2 ui-monospace,monospace;letter-spacing:.18em;transform:rotate(-12deg);white-space:pre-wrap;max-width:45vw}
+button,input,select{font:inherit}button,select,.option{touch-action:manipulation}button{-webkit-tap-highlight-color:transparent;cursor:pointer;border:0;border-radius:14px;padding:11px 17px;background:linear-gradient(135deg,#6688f1,#7b83e9);color:white;font-weight:750;box-shadow:0 7px 18px rgba(87,119,220,.18);transition:transform .18s,box-shadow .18s,filter .18s}button:hover{filter:brightness(1.04);transform:translateY(-2px);box-shadow:0 10px 22px rgba(87,119,220,.22)}button:active{transform:translateY(0)}button.secondary{background:#e9efff;color:#3e5fb5;box-shadow:none}button.ghost{background:rgba(255,255,255,.62);border:1px solid var(--line);color:#53688f;box-shadow:none}button:disabled{opacity:.42;cursor:not-allowed;transform:none;box-shadow:none}
+header{max-width:1200px;margin:auto;padding:26px 22px 14px;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:13px}.logo{width:49px;height:49px;border-radius:17px;background:linear-gradient(135deg,#77a5ff,#8b83ee 55%,#5ed7c2);display:grid;place-items:center;font-size:23px;font-weight:900;color:white;box-shadow:0 10px 24px rgba(100,130,220,.24)}.brand h1{font-size:22px;margin:0;letter-spacing:-.04em}.brand p{margin:0;color:var(--muted);font-size:12px}.topstats{display:flex;gap:9px;flex-wrap:wrap}.pill{background:rgba(255,255,255,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.85);border-radius:15px;padding:8px 13px;color:var(--muted);box-shadow:0 6px 20px rgba(72,96,145,.06)}.pill b{color:var(--text)}
+main{max-width:1200px;margin:0 auto;padding:12px 22px 50px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 20px;padding:9px;background:rgba(255,255,255,.56);border:1px solid rgba(255,255,255,.85);border-radius:18px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 8px 28px rgba(72,96,145,.06);position:sticky;top:8px;z-index:5}.tabs button{flex:1;min-width:max-content;background:transparent;color:var(--muted);border:1px solid transparent;box-shadow:none}.tabs button.active{background:linear-gradient(135deg,#6688f1,#8985eb);color:white;box-shadow:0 7px 18px rgba(87,119,220,.2)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}.card{background:var(--panel);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.92);border-radius:23px;padding:21px;box-shadow:var(--shadow)}.span-8{grid-column:span 8}.span-4{grid-column:span 4}.span-6{grid-column:span 6}.span-12{grid-column:span 12}.muted{color:var(--muted)}.eyebrow{text-transform:uppercase;letter-spacing:.14em;color:#6682d6;font-size:11px;font-weight:850}.big{font-size:34px;font-weight:850;line-height:1.2;letter-spacing:-.04em}.progress{height:9px;background:#e6ecfa;border-radius:9px;overflow:hidden;margin:12px 0}.progress>i{display:block;height:100%;background:linear-gradient(90deg,#6688f1,#50cbb9);width:0%;transition:width .3s}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}.sectionhead h2{margin:0;font-size:20px;letter-spacing:-.025em}.task-meta{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.tag{font-size:12px;padding:5px 10px;border-radius:20px;background:#edf2ff;color:#526cae;border:1px solid #e1e9ff}.question{font-size:18px;font-weight:700;margin:18px 0}.answerbox{display:flex;gap:9px;flex-wrap:wrap}.answerbox input,.filters select,.filters input{background:rgba(255,255,255,.9);border:1px solid #dce5f5;color:var(--text);padding:11px 13px;border-radius:12px;min-width:180px;outline:none}.answerbox input:focus,.filters select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(85,120,232,.12)}.feedback{margin-top:13px;padding:12px 14px;border-radius:14px;display:none}.feedback.good{display:block;background:#e4f8f2;color:#167e6b;border:1px solid #c9eee4}.feedback.bad{display:block;background:#fff0f2;color:#b84961;border:1px solid #f8d7de}.options{display:grid;gap:9px;margin:15px 0}.option{padding:12px 14px;border:1px solid #dfe7f5;border-radius:13px;background:rgba(255,255,255,.78);text-align:left;color:var(--text);font-weight:550;box-shadow:none}.option.selected{border-color:var(--accent);background:#edf1ff;color:#405fbb}.option.correct{border-color:var(--accent2)}.option.wrong{border-color:var(--red)}.filters{display:flex;gap:9px;flex-wrap:wrap}.tasklist{display:grid;gap:10px}.taskrow{display:flex;justify-content:space-between;gap:15px;align-items:center;padding:13px 14px;border:1px solid #e2e9f5;border-radius:15px;background:rgba(255,255,255,.68)}.taskrow small{display:block;color:var(--muted)}.hidden{display:none!important}.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{padding:15px;border-radius:16px;background:rgba(239,244,255,.82);border:1px solid #e7edfa}.stat strong{font-size:25px;display:block;letter-spacing:-.03em}.subjectgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}.subject{padding:16px;border:1px solid rgba(216,227,246,.9);border-radius:17px;background:rgba(255,255,255,.68);transition:.18s}.subject:hover{transform:translateY(-2px);box-shadow:0 10px 25px rgba(80,110,170,.08)}.subject b{display:block}.subject small{color:var(--muted)}.notice{border-left:3px solid var(--yellow);padding:10px 13px;background:#fff8e7;border-radius:9px;color:#88621d;font-size:13px}.taskrow button{flex-shrink:0}.footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
+.topic-detail{margin-top:16px}.topic-switch{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.topic-switch button{background:#edf2ff;color:#6076b5;box-shadow:none}.topic-switch button.active{background:linear-gradient(135deg,#6688f1,#8985eb);color:white}.lesson-block{padding:16px 17px;border-radius:16px;background:rgba(244,247,255,.85);border:1px solid #e5ebf7;margin:12px 0}.lesson-block h3{margin:0 0 7px;font-size:16px}.lesson-block p{margin:6px 0}.lesson-block ul,.lesson-block ol{margin:8px 0;padding-left:22px}.formula{font:700 16px ui-monospace,monospace;color:#4f69b7;background:#e9efff;border-radius:10px;padding:9px 12px;display:inline-block;margin:5px 0}.lesson-example{border-left:3px solid #64bfae;padding:9px 13px;margin:10px 0;background:#eaf8f5;border-radius:0 12px 12px 0}.lesson-kicker{font-size:12px;color:#6780c4;font-weight:800;text-transform:uppercase;letter-spacing:.1em}
+@media(max-width:800px){.span-8,.span-4,.span-6{grid-column:span 12}.statgrid{grid-template-columns:repeat(2,1fr)}}@media(max-width:480px){header{padding:17px 14px}main{padding:9px 14px 35px}.card{padding:16px;border-radius:19px}.statgrid,.subjectgrid{grid-template-columns:1fr}.big{font-size:29px}.tabs{top:4px}.tabs button{padding:10px 11px;font-size:13px}.topstats{width:100%}.pill{flex:1;text-align:center}.answerbox input{min-width:0;flex:1;width:100%}.taskrow{align-items:flex-start}.taskrow button{padding:9px 11px}}
+
+/* ===== Новый стеклянный интерфейс ===== */
+:root{
+ --bg:#edf4fc;--panel:rgba(255,255,255,.48);--panel2:rgba(255,255,255,.72);
+ --text:#172b46;--muted:#71829a;--accent:#3986d9;--accent2:#35bba6;
+ --line:rgba(255,255,255,.78);--shadow:0 18px 55px rgba(58,91,135,.13)
+}
+body{
+ background:
+ radial-gradient(ellipse at 8% 8%,rgba(107,183,255,.35),transparent 34%),
+ radial-gradient(ellipse at 92% 9%,rgba(174,157,255,.30),transparent 32%),
+ radial-gradient(ellipse at 78% 82%,rgba(113,225,209,.23),transparent 31%),
+ linear-gradient(135deg,#f5f9ff 0%,#edf4fc 48%,#f7f5ff 100%);
+}
+body:before{opacity:.22;background-size:34px 34px;mask-image:linear-gradient(to bottom,black,transparent 72%)}
+body:after{content:"</>   0101   { }   01   ⌘   ∑";right:-15px;bottom:30px;color:rgba(73,132,190,.075);font-size:clamp(24px,5vw,58px);filter:blur(.2px)}
+header{padding-top:24px}
+.logo{border:1px solid rgba(255,255,255,.6);background:linear-gradient(145deg,rgba(88,174,255,.95),rgba(126,122,239,.92) 58%,rgba(72,208,190,.95));box-shadow:0 12px 30px rgba(82,137,208,.27),inset 0 1px 0 rgba(255,255,255,.55);position:relative;overflow:hidden}
+.logo:after{content:"";position:absolute;inset:1px;border-radius:16px;border:1px solid rgba(255,255,255,.22);pointer-events:none}
+.brand h1{letter-spacing:-.055em;font-weight:850}
+.pill,.tabs,.card,.subject,.taskrow,.stat,.lesson-block,.topic-switch{
+ backdrop-filter:blur(24px) saturate(155%);-webkit-backdrop-filter:blur(24px) saturate(155%);
+}
+.pill{background:rgba(255,255,255,.43);border:1px solid rgba(255,255,255,.82);box-shadow:0 7px 24px rgba(52,88,135,.08),inset 0 1px 0 rgba(255,255,255,.8);color:#71829a}
+.pill b{color:#263d5a}
+.tabs{background:rgba(255,255,255,.43);border:1px solid rgba(255,255,255,.9);box-shadow:0 12px 34px rgba(54,91,139,.10),inset 0 1px 0 rgba(255,255,255,.95);border-radius:21px}
+.tabs button{border-radius:14px;font-weight:700;transition:all .22s ease}
+.tabs button.active{background:linear-gradient(135deg,rgba(72,145,224,.96),rgba(125,119,231,.96));box-shadow:0 8px 22px rgba(77,127,204,.26),inset 0 1px 0 rgba(255,255,255,.35)}
+.card{background:linear-gradient(145deg,rgba(255,255,255,.72),rgba(255,255,255,.42));border:1px solid rgba(255,255,255,.94);box-shadow:0 18px 48px rgba(60,91,133,.10),inset 0 1px 0 rgba(255,255,255,.92);position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent);pointer-events:none}
+button{background:linear-gradient(135deg,#4d9be5,#777fe0);border:1px solid rgba(255,255,255,.42);box-shadow:0 8px 20px rgba(73,131,204,.23),inset 0 1px 0 rgba(255,255,255,.28);border-radius:14px}
+button.secondary{background:rgba(226,239,255,.72);border:1px solid rgba(255,255,255,.92);color:#3976b5;box-shadow:0 5px 16px rgba(73,120,176,.08),inset 0 1px 0 white}
+button.ghost{background:rgba(255,255,255,.42);border:1px solid rgba(255,255,255,.94);color:#59718e;box-shadow:0 5px 16px rgba(73,120,176,.06),inset 0 1px 0 white}
+button:hover{filter:saturate(1.08);box-shadow:0 12px 25px rgba(73,131,204,.25),inset 0 1px 0 rgba(255,255,255,.4)}
+.tag{background:rgba(231,241,255,.67);border:1px solid rgba(255,255,255,.9);color:#547da9;box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}
+.subject,.taskrow{background:rgba(255,255,255,.42);border:1px solid rgba(255,255,255,.92);box-shadow:0 7px 22px rgba(66,99,143,.055),inset 0 1px 0 rgba(255,255,255,.9);border-radius:18px}
+.subject:hover,.taskrow:hover{box-shadow:0 12px 28px rgba(66,99,143,.10),inset 0 1px 0 white}
+.stat{background:rgba(235,243,255,.58);border:1px solid rgba(255,255,255,.9);box-shadow:inset 0 1px 0 white;border-radius:18px}
+.answerbox input,.filters select,.filters input,.option{background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.96);box-shadow:inset 0 1px 3px rgba(75,107,148,.045)}
+.option{border-radius:15px}
+.option.selected{background:rgba(222,237,255,.85);border-color:#77a9e3;box-shadow:0 0 0 3px rgba(80,145,213,.10)}
+.progress{background:rgba(214,228,247,.72);border:1px solid rgba(255,255,255,.85)}
+.lesson-block{background:rgba(242,247,255,.56);border:1px solid rgba(255,255,255,.96);box-shadow:inset 0 1px 0 white;border-radius:18px}
+.lesson-example{background:rgba(225,247,241,.66);border-left-color:#42bca9}
+.formula{background:rgba(226,238,255,.8);border:1px solid rgba(255,255,255,.95);color:#416da8}
+.eyebrow,.lesson-kicker{color:#538cc5}
+.footer{color:#8192a8}
+/* Единая система аккуратных иконок */
+.subject-heading{display:flex;align-items:center;gap:11px;margin:7px 0 5px}.subject-heading b{line-height:1.25}.icon-chip{width:42px;height:42px;display:inline-grid;place-items:center;flex:0 0 42px;border-radius:14px;background:linear-gradient(145deg,rgba(255,255,255,.84),rgba(218,235,255,.55));border:1px solid rgba(255,255,255,.98);box-shadow:0 6px 16px rgba(69,112,162,.10),inset 0 1px 0 white;font-size:20px}
+.task-actions{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0 4px;align-items:center}
+.study-btn{background:rgba(231,242,255,.72)!important;color:#3d79b5!important;border:1px solid rgba(255,255,255,.98)!important;box-shadow:0 6px 18px rgba(62,117,174,.10),inset 0 1px 0 white!important}
+.taskrow .row-actions{display:flex;gap:7px;align-items:center;flex-shrink:0}
+.taskrow .row-actions button{padding:9px 12px;font-size:13px}
+#studyPage{max-width:1200px;margin:0 auto;padding:12px 22px 50px}
+.study-hero{padding:clamp(20px,4vw,34px);background:linear-gradient(130deg,rgba(255,255,255,.72),rgba(226,239,255,.47));border:1px solid rgba(255,255,255,.98);border-radius:26px;box-shadow:0 20px 55px rgba(57,96,145,.13),inset 0 1px 0 white;backdrop-filter:blur(26px) saturate(160%);-webkit-backdrop-filter:blur(26px) saturate(160%);position:relative;overflow:hidden}
+.study-hero:after{content:"</>";position:absolute;right:18px;top:8px;font:900 clamp(54px,10vw,110px)/1 ui-monospace,monospace;color:rgba(82,139,198,.075);pointer-events:none}
+.study-hero h1{font-size:clamp(25px,4vw,38px);line-height:1.15;letter-spacing:-.045em;margin:10px 0}
+.study-lead{font-size:16px;max-width:850px;color:#637994}
+.study-layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:16px;margin-top:16px;align-items:start}
+.study-content{display:grid;gap:13px}
+.study-card{padding:clamp(17px,3vw,25px);background:linear-gradient(145deg,rgba(255,255,255,.72),rgba(255,255,255,.43));border:1px solid rgba(255,255,255,.96);border-radius:21px;box-shadow:0 12px 34px rgba(56,91,137,.08),inset 0 1px 0 white;backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%)}
+.study-card h2{font-size:19px;margin:0 0 10px;letter-spacing:-.025em}.study-card h3{font-size:16px;margin:14px 0 6px}.study-card p{margin:8px 0;color:#526984}.study-card li{margin:7px 0;color:#526984;padding-left:3px}.study-card ul,.study-card ol{padding-left:22px;margin:10px 0}.study-step{display:flex;gap:12px;margin:13px 0;align-items:flex-start}.step-num{width:29px;height:29px;display:grid;place-items:center;flex:0 0 29px;border-radius:10px;background:linear-gradient(145deg,#dceeff,#e9e5ff);color:#477bb4;font-weight:850;border:1px solid white}
+.study-aside{position:sticky;top:16px;display:grid;gap:12px}.study-aside .study-card{padding:17px}.study-aside a{color:#397fbd;text-decoration:none;font-weight:650}.study-aside a:hover{text-decoration:underline}
+.study-example{padding:14px 16px;border-radius:15px;background:rgba(229,246,242,.68);border:1px solid rgba(255,255,255,.95);margin:12px 0;color:#345f60;overflow-wrap:anywhere}.study-example strong{color:#287d70}
+.study-warning{padding:13px 15px;border-radius:15px;background:rgba(255,244,222,.72);border:1px solid rgba(255,255,255,.95);color:#856b3f;margin:12px 0}
+.study-check{padding:15px;border-radius:16px;background:rgba(232,241,255,.64);border:1px solid rgba(255,255,255,.98);margin-top:12px}
+.study-bottom{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}
+@media(max-width:800px){.study-layout{grid-template-columns:1fr}.study-aside{position:static;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){#studyPage{padding:8px 14px 35px}.study-aside{grid-template-columns:1fr}.taskrow{flex-wrap:wrap}.taskrow .row-actions{width:100%;justify-content:flex-end}.taskrow .row-actions button{flex:1}.study-hero{border-radius:21px}.study-card{border-radius:18px}}
+
+
+/* ===== Живые эффекты интерактивных элементов ===== */
+button,.option,.subject,.taskrow,.topic-switch button{
+  -webkit-tap-highlight-color:transparent;
+  transform-origin:center;
+  transition:
+    transform .22s cubic-bezier(.2,.8,.2,1),
+    box-shadow .22s ease,
+    filter .22s ease,
+    border-color .22s ease,
+    background-color .22s ease;
+}
+button:not(:disabled):focus-visible,.option:focus-visible{
+  outline:3px solid rgba(75,151,226,.42);
+  outline-offset:3px;
+}
+button:not(:disabled):active{
+  transform:scale(.965) translateY(1px);
+  filter:brightness(.98) saturate(1.06);
+  box-shadow:0 3px 9px rgba(58,111,180,.16),inset 0 2px 5px rgba(39,77,132,.12);
+  transition-duration:.08s;
+}
+.option:active{
+  transform:scale(.985);
+  box-shadow:0 2px 9px rgba(66,117,180,.13),inset 0 1px 3px rgba(66,117,180,.08);
+}
+.option.selected{
+  transform:scale(1.012);
+  box-shadow:0 5px 16px rgba(67,130,202,.13),inset 0 1px 0 rgba(255,255,255,.9);
+}
+.tabs button.active{
+  transform:scale(1.025);
+  box-shadow:0 8px 22px rgba(77,127,204,.27),inset 0 1px 0 rgba(255,255,255,.4);
+}
+.subject,.taskrow{transition:transform .23s cubic-bezier(.2,.8,.2,1),box-shadow .23s ease,border-color .23s ease}
+@media (hover:hover) and (pointer:fine){
+  button:not(:disabled):hover{
+    transform:translateY(-2px) scale(1.045);
+    filter:brightness(1.045) saturate(1.12);
+    box-shadow:0 13px 28px rgba(65,125,198,.29),0 0 0 1px rgba(255,255,255,.35),inset 0 1px 0 rgba(255,255,255,.48);
+    z-index:1;
+  }
+  button.secondary:not(:disabled):hover,.study-btn:not(:disabled):hover{
+    box-shadow:0 11px 24px rgba(65,125,198,.17),0 0 0 1px rgba(255,255,255,.8),inset 0 1px 0 white;
+    filter:brightness(1.035) saturate(1.1);
+  }
+  button.ghost:not(:disabled):hover{
+    box-shadow:0 9px 22px rgba(65,125,198,.14),inset 0 1px 0 white;
+    filter:brightness(1.04);
+  }
+  .option:hover{
+    transform:translateY(-1px) scale(1.012);
+    border-color:rgba(91,151,218,.65);
+    box-shadow:0 7px 18px rgba(66,117,180,.12),inset 0 1px 0 white;
+  }
+  .subject:hover,.taskrow:hover{
+    transform:translateY(-3px) scale(1.008);
+    border-color:rgba(139,181,229,.7);
+    box-shadow:0 15px 32px rgba(66,99,143,.13),inset 0 1px 0 white;
+  }
+}
+button:disabled,.option:disabled{cursor:not-allowed}
+@media(prefers-reduced-motion:reduce){
+  button,.option,.subject,.taskrow,.topic-switch button{transition:none!important}
+}
+
+
+/* ===== Вкладка общего рейтинга ===== */
+
+
+
+/* ===== Поиск, избранное, недельная активность и фирменный шрифт ===== */
+.brand-copy h1{display:flex;align-items:baseline;gap:0;white-space:nowrap;font-size:clamp(23px,3vw,29px);line-height:1.12;letter-spacing:-.065em}
+.brand-main{font-family:Georgia,'Times New Roman',serif;font-weight:900;color:#315b91;letter-spacing:-.075em}
+.brand-second{font-family:'Trebuchet MS',Arial,sans-serif;font-weight:900;letter-spacing:-.075em;background:linear-gradient(105deg,#397fc0 0%,#6f75d7 55%,#28a994 100%);-webkit-background-clip:text;background-clip:text;color:transparent;margin-left:2px}
+.brand-lens{display:inline-block;position:relative;width:.72em;height:.72em;margin:0 .025em;color:transparent!important;border:2.5px solid #38a9b5;border-radius:50%;vertical-align:-.015em;letter-spacing:0}
+.brand-lens:after{content:"";position:absolute;width:.34em;height:2.5px;background:#38a9b5;border-radius:3px;right:-.25em;bottom:-.12em;transform:rotate(48deg);transform-origin:left center}
+.brand-copy p{font-size:11px;letter-spacing:.035em}
+.practice-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:2px 0 16px}
+.search-wrap{display:flex;align-items:center;gap:9px;flex:1 1 270px;min-width:190px;padding:0 13px;border:1px solid rgba(202,218,240,.9);border-radius:13px;background:rgba(255,255,255,.82);color:#7090b8;box-shadow:inset 0 1px 2px rgba(48,83,133,.035)}
+.search-wrap:focus-within{border-color:#72a8dc;box-shadow:0 0 0 3px rgba(85,145,211,.12)}
+.search-wrap>span{font-size:23px;line-height:1}
+.search-wrap input{width:100%;min-width:0;padding:11px 0;border:0;outline:0;background:transparent;color:var(--text);font:inherit}
+.search-wrap input::placeholder{color:#91a0b6}
+.favorites-filter{white-space:nowrap}
+.favorites-filter.active{background:#fff6dc;color:#9b741e;border-color:#f1dfaa}
+.row-actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.favorite-btn{min-width:39px;padding:8px 10px;background:rgba(255,248,224,.8);border:1px solid rgba(236,215,155,.75);color:#9a7827;box-shadow:none;font-size:17px;line-height:1}
+.favorite-btn.is-favorite{background:#fff1bd;color:#9a6d0b;border-color:#e8c86e}
+.current-favorite{margin:0}
+.taskrow .favorite-btn{flex-shrink:0}
+.weekly-stats{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;align-items:end;min-height:145px;padding:10px 2px 0}
+.week-day{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:7px;min-width:0;height:135px}
+.week-count{font-size:12px;font-weight:800;color:#526e9e;min-height:18px}
+.week-track{height:88px;width:min(100%,34px);display:flex;align-items:flex-end;overflow:hidden;border-radius:10px;background:rgba(220,232,248,.58)}
+.week-fill{width:100%;min-height:3px;border-radius:9px;background:linear-gradient(180deg,#52c9b6,#6592e8);box-shadow:0 3px 9px rgba(73,145,187,.16);transition:height .25s ease}
+.week-label{font-size:11px;color:var(--muted);white-space:nowrap}
+.week-day.today .week-label{font-weight:850;color:#467bc1}
+.week-empty{grid-column:1/-1;text-align:center;align-self:center;color:var(--muted);font-size:13px;padding:25px 10px}
+@media(max-width:560px){.brand-copy h1{font-size:23px}.practice-tools{align-items:stretch}.favorites-filter{width:100%}.weekly-stats{gap:5px}.week-track{width:min(100%,27px)}.week-label{font-size:10px}}
+
+/* Подтверждение сброса прогресса */
+.reset-overlay{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:18px;background:rgba(22,35,58,.42);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+.reset-dialog{width:min(100%,440px);padding:24px;border-radius:22px;background:rgba(255,255,255,.96);border:1px solid rgba(255,255,255,.9);box-shadow:0 24px 80px rgba(20,39,75,.25);animation:resetIn .18s ease-out}
+.reset-dialog h2{margin:0 0 9px;font-size:21px}.reset-dialog p{margin:0;color:var(--muted)}
+.reset-warning{margin:16px 0;padding:13px 14px;border-radius:14px;background:#fff5e8;border:1px solid #f4dfbd;color:#805b25;font-size:13px}
+.reset-actions{display:flex;justify-content:flex-end;gap:9px;flex-wrap:wrap;margin-top:20px}
+.reset-actions .danger{background:linear-gradient(135deg,#d95b70,#c94761);box-shadow:0 7px 18px rgba(201,71,97,.18)}
+@keyframes resetIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:480px){.reset-dialog{padding:20px}.reset-actions{flex-direction:column-reverse}.reset-actions button{width:100%}}
+
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo" aria-hidden="true">ИТ</div><div class="brand-copy"><h1><span class="brand-main">Инф<span class="brand-lens" aria-label="о">о</span></span><span class="brand-second">Тренажёр</span></h1><p>Тренируйся. Решай. Набирай баллы.</p></div></div>
+ <div class="topstats"><div class="pill">⭐ <b id="topPoints">0</b> баллов</div><div class="pill">🔥 <b id="topStreak">0</b> серия</div><div class="pill">🏅 <b id="topLevel">1</b> уровень</div></div>
+</header>
+<main>
+ <nav class="tabs">
+  <button class="active" data-tab="home">Главная</button><button data-tab="practice">Тренировка</button><button data-tab="topics">Темы</button><button data-tab="progress">Мой прогресс</button>
+ </nav>
+ <section id="home" class="tabpage">
+  <div class="grid">
+   <div class="card span-8"><div class="eyebrow">ТВОЯ ПОДГОТОВКА</div><h2 style="font-size:27px;margin:8px 0">Готовься к экзамену с умом 🚀</h2><p class="muted">Решай задания по информатике, проверяй ответы и отслеживай результат. Прогресс автоматически сохраняется в этом браузере.</p><div class="task-meta"><span class="tag">ОГЭ · 9 класс</span><span class="tag">ЕГЭ · 11 класс</span><span class="tag">Практика и теория</span></div><button onclick="switchTab('practice')">Начать тренировку →</button></div>
+   <div class="card span-4"><div class="eyebrow">ТВОЙ УРОВЕНЬ</div><div class="big" id="homeLevel">1</div><div class="muted" id="levelName">Новичок</div><div class="progress"><i id="levelBar"></i></div><small class="muted" id="levelText">0 / 100 баллов до следующего уровня</small></div>
+   <div class="card span-8"><div class="sectionhead"><h2>Продолжить обучение</h2><span class="tag">Подборка заданий</span></div><div class="subjectgrid"><div class="subject"><div class="subject-heading"><span class="icon-chip">🧩</span><b>Алгоритмы и исполнители</b></div><small>Команды, ветвления, циклы</small></div><div class="subject"><div class="subject-heading"><span class="icon-chip">🔢</span><b>Системы счисления</b></div><small>Перевод чисел и вычисления</small></div><div class="subject"><div class="subject-heading"><span class="icon-chip">📊</span><b>Информация и кодирование</b></div><small>Объём данных, кодировки</small></div><div class="subject"><div class="subject-heading"><span class="icon-chip">💻</span><b>Логика и программирование</b></div><small>Условия, таблицы, код</small></div></div></div>
+   <div class="card span-4"><div class="sectionhead"><h2>Статистика</h2></div><div class="statgrid"><div class="stat"><strong id="homeSolved">0</strong><small class="muted">Решено</small></div><div class="stat"><strong id="homeAccuracy">—</strong><small class="muted">Точность</small></div><div class="stat"><strong id="homeToday">0</strong><small class="muted">Сегодня</small></div></div></div>
+   <div class="card span-12"><div class="sectionhead"><h2>Задание дня</h2><span class="tag">+20 баллов</span></div><p class="muted">Небольшая ежедневная практика — отличный способ закрепить знания.</p><button class="secondary" onclick="startDaily()">Решить задание дня</button></div>
+  </div>
+ </section>
+ <section id="practice" class="tabpage hidden">
+  <div class="card">
+   <div class="sectionhead"><div><div class="eyebrow">ПРАКТИКА</div><h2>Решение заданий</h2></div><div class="filters"><select id="examFilter"><option value="all">ОГЭ и ЕГЭ</option><option value="ОГЭ">ОГЭ</option><option value="ЕГЭ">ЕГЭ</option></select><select id="topicFilter"><option value="all">Все темы</option></select><select id="difficultyFilter"><option value="all">Любая сложность</option><option value="Лёгкая">Лёгкая</option><option value="Средняя">Средняя</option><option value="Сложная">Сложная</option></select></div></div><div class="practice-tools"><label class="search-wrap"><span aria-hidden="true">⌕</span><input id="taskSearch" type="search" placeholder="Найти задание по теме или условию…" autocomplete="off" aria-label="Поиск заданий"></label><button type="button" class="ghost favorites-filter" id="favoritesFilter" aria-pressed="false">☆ Только избранные <span id="favoritesCount">0</span></button></div>
+   <div class="task-meta"><span class="tag" id="taskNumber">Задание 1</span><span class="tag" id="taskExam">ОГЭ</span><span class="tag" id="taskTopic">Тема</span><span class="tag" id="taskDifficulty">Лёгкая</span><span class="tag" id="taskReward">+10 баллов</span></div>
+   <div class="question" id="questionText"></div><div class="task-actions" id="currentTaskActions"></div><div id="answerArea"></div><div id="feedback" class="feedback"></div>
+   <div class="sectionhead" style="margin-top:20px"><button class="ghost" onclick="prevTask()">← Назад</button><div class="muted" id="positionText">1 из 1</div><button onclick="nextTask()">Следующее →</button></div>
+  </div>
+  <div class="card" style="margin-top:15px"><div class="sectionhead"><h2>Все задания</h2><span class="muted" id="listCount"></span></div><div class="tasklist" id="taskList"></div></div>
+ </section>
+ <section id="topics" class="tabpage hidden">
+  <div class="card"><div class="eyebrow">КАТАЛОГ И МИНИ-КУРСЫ</div><h2>Изучай тему и сразу закрепляй её</h2><p class="muted">Выбери тему: сначала разберись в правилах и примерах, затем переходи к заданиям.</p><div class="subjectgrid" id="topicCards"></div></div>
+  <div id="topicDetail" class="card topic-detail hidden"><div class="sectionhead"><div><div class="eyebrow">ТВОЙ МИНИ-СПРАВОЧНИК</div><h2 id="lessonTitle">Тема</h2></div><button class="ghost" type="button" id="backToTopics">← Все темы</button></div><div class="topic-switch"><button type="button" class="active" data-topic-mode="learn">📘 Обучение</button><button type="button" data-topic-mode="practice">✏️ Практика</button></div><div id="lessonContent"></div></div>
+ </section>
+ <section id="progress" class="tabpage hidden">
+  <div class="grid"><div class="card span-12"><div class="eyebrow">ТВОИ РЕЗУЛЬТАТЫ</div><h2>Мой прогресс</h2><div class="statgrid"><div class="stat"><strong id="pPoints">0</strong><small class="muted">Всего баллов</small></div><div class="stat"><strong id="pSolved">0</strong><small class="muted">Решено заданий</small></div><div class="stat"><strong id="pAccuracy">—</strong><small class="muted">Точность ответов</small></div><div class="stat"><strong id="pStreak">0</strong><small class="muted">Текущая серия</small></div><div class="stat"><strong id="pBest">0</strong><small class="muted">Верных ответов</small></div><div class="stat"><strong id="pLevel">1</strong><small class="muted">Уровень</small></div></div></div>
+   <div class="card span-12"><div class="sectionhead"><div><h2>Активность за неделю</h2><p class="muted" style="margin:4px 0 0">Количество верных решений по дням</p></div><span class="tag" id="weekTotal">0 за 7 дней</span></div><div id="weeklyStats" class="weekly-stats"></div></div><div class="card span-8"><h2>История решений</h2><div id="history" class="tasklist"></div></div><div class="card span-4"><h2>Данные</h2><p class="muted">Результаты хранятся в памяти браузера (localStorage).</p><button class="secondary" onclick="exportProgress()">Скачать результаты</button><button class="ghost" style="margin-top:9px" onclick="resetProgress()">Сбросить прогресс</button></div></div>
+ </section>
+
+
+
+ <p class="footer">ИнфоТренажёр · Учебный проект. Задания демонстрационные, не являются официальным банком ФИПИ.</p>
+</main>
+<section id="studyPage" class="hidden" aria-live="polite">
+ <div class="study-hero">
+  <button type="button" class="ghost" id="studyBack">← Вернуться к заданию</button>
+  <div class="eyebrow" style="margin-top:18px">ПОДРОБНЫЙ УРОК ПО ЗАДАНИЮ</div>
+  <h1 id="studyTitle">Изучаем тему</h1>
+  <p class="study-lead" id="studyLead"></p>
+  <div class="task-meta" id="studyMeta"></div>
+ </div>
+ <div class="study-layout">
+  <div class="study-content" id="studyContent"></div>
+  <aside class="study-aside">
+   <div class="study-card"><div class="lesson-kicker">МАРШРУТ УРОКА</div><h2>Что изучим</h2><div id="studyOutline"></div></div>
+   <div class="study-card"><div class="lesson-kicker">ПОСЛЕ ИЗУЧЕНИЯ</div><h2>Закрепи знания</h2><p>Вернись к заданию и попробуй решить его самостоятельно. Если ошибёшься, перечитай нужный шаг.</p><button type="button" class="study-btn" id="studyBackAside">К заданию →</button></div>
+  </aside>
+ </div>
+</section>
+
+<div id="resetConfirm" class="reset-overlay hidden" role="presentation">
+ <section class="reset-dialog" role="dialog" aria-modal="true" aria-labelledby="resetTitle" aria-describedby="resetDescription">
+  <div class="eyebrow">ПОДТВЕРЖДЕНИЕ ДЕЙСТВИЯ</div>
+  <h2 id="resetTitle">Сбросить весь прогресс?</h2>
+  <p id="resetDescription">Будут удалены накопленные баллы, уровень, серия занятий, статистика, история решений и список избранных заданий, сохранённые в этом браузере.</p>
+  <div class="reset-warning">Это действие нельзя отменить. Сброс затронет только данные в этом браузере. Если ты нажал(а) кнопку случайно, выбери «Отменить» — прогресс останется на месте.</div>
+  <div class="reset-actions">
+   <button type="button" class="ghost" id="cancelReset">Отменить</button>
+   <button type="button" class="danger" id="confirmReset">Да, сбросить данные</button>
+  </div>
+ </section>
+</div>
+<script>
+const tasks = [
+{id:1,exam:'ОГЭ',topic:'Системы счисления',difficulty:'Лёгкая',type:'choice',q:'Сколько единиц содержит двоичная запись числа 13?',opts:['1','2','3','4'],a:'3',ex:'13₁₀ = 1101₂. В записи три единицы.',points:10},
+{id:2,exam:'ОГЭ',topic:'Информация и кодирование',difficulty:'Лёгкая',type:'input',q:'Каждый символ кодируется 8 битами. Сколько байт занимает сообщение из 12 символов?',a:'12',ex:'12 × 8 = 96 бит = 12 байт.',points:10},
+{id:3,exam:'ОГЭ',topic:'Логика',difficulty:'Средняя',type:'choice',q:'Чему равно выражение (A ИЛИ B), если A = ЛОЖЬ, B = ИСТИНА?',opts:['ИСТИНА','ЛОЖЬ'],a:'ИСТИНА',ex:'Операция ИЛИ истинна, если хотя бы один операнд истинен.',points:15},
+{id:4,exam:'ОГЭ',topic:'Алгоритмы',difficulty:'Лёгкая',type:'input',q:'Исполнитель сделал 4 шага по 3 клетки каждый. Сколько клеток он прошёл?',a:'12',ex:'4 × 3 = 12 клеток.',points:10},
+{id:5,exam:'ЕГЭ',topic:'Системы счисления',difficulty:'Средняя',type:'input',q:'Переведите число 25 из десятичной системы в двоичную. Введите запись без пробелов.',a:'11001',ex:'25 = 16 + 8 + 1, поэтому двоичная запись — 11001.',points:20},
+{id:6,exam:'ЕГЭ',topic:'Логика',difficulty:'Средняя',type:'choice',q:'Какое значение имеет выражение НЕ(A И B), если A = ИСТИНА, B = ЛОЖЬ?',opts:['ИСТИНА','ЛОЖЬ'],a:'ИСТИНА',ex:'A И B = ЛОЖЬ. Отрицание ЛОЖЬ — ИСТИНА.',points:20},
+{id:7,exam:'ЕГЭ',topic:'Информация и кодирование',difficulty:'Средняя',type:'input',q:'Алфавит содержит 16 символов. Сколько бит нужно для кодирования одного символа при равномерном двоичном коде?',a:'4',ex:'2⁴ = 16, значит достаточно 4 бит.',points:20},
+{id:8,exam:'ЕГЭ',topic:'Алгоритмы',difficulty:'Сложная',type:'input',q:'Переменная x равна 2. Выполнили x := x * 3, затем x := x + 4. Чему равно x?',a:'10',ex:'Сначала 2 × 3 = 6, затем 6 + 4 = 10.',points:25},
+{id:9,exam:'ЕГЭ',topic:'Программирование',difficulty:'Средняя',type:'choice',q:'Какой оператор Python используют для проверки равенства двух значений?',opts:['=','==','!=','<='],a:'==',ex:'В Python оператор == сравнивает значения, а = присваивает значение.',points:20},
+{id:10,exam:'ОГЭ',topic:'Информация и кодирование',difficulty:'Средняя',type:'input',q:'Информационный объём одного символа — 2 байта. Сколько байт занимает строка из 7 символов?',a:'14',ex:'7 × 2 = 14 байт.',points:15},
+{id:11,exam:'ЕГЭ',topic:'Системы счисления',difficulty:'Сложная',type:'input',q:'Чему равно число 1011₂ в десятичной системе?',a:'11',ex:'1×8 + 0×4 + 1×2 + 1×1 = 11.',points:25},
+{id:12,exam:'ОГЭ',topic:'Логика',difficulty:'Лёгкая',type:'choice',q:'Как называется устройство для ввода текста в компьютер?',opts:['Монитор','Клавиатура','Колонки','Принтер'],a:'Клавиатура',ex:'Клавиатура — устройство ввода текстовой информации.',points:10}
+];
+const defaultState={points:0,solved:0,correct:0,streak:0,lastDay:'',history:[],done:{},favorites:[]};
+let state=loadState(), filtered=[...tasks], current=0, selected=null, selectedChoiceIndex=null;
+function loadState(){try{const saved={...defaultState,...JSON.parse(localStorage.getItem('infoTrainer')||'{}')};saved.done=saved.done||{};saved.favorites=Array.isArray(saved.favorites)?[...new Set(saved.favorites.map(Number).filter(id=>tasks.some(t=>t.id===id)))]:[];/* Старые ошибочные ответы не должны блокировать повторную попытку. */Object.keys(saved.done).forEach(id=>{if(!saved.done[id]||saved.done[id].ok!==true)delete saved.done[id]});return saved}catch(e){return {...defaultState}}}
+function normalizeAnswer(value){return String(value??'').normalize('NFC').trim().replace(/[\s\u00a0]+/g,'').toLocaleLowerCase('ru-RU');}
+function save(){try{localStorage.setItem('infoTrainer',JSON.stringify(state))}catch(e){console.warn('Не удалось сохранить прогресс',e)}renderStats()}
+function today(){return new Date().toISOString().slice(0,10)}
+function level(){return Math.floor(state.points/100)+1}
+function renderStats(){
+ ['topPoints','pPoints'].forEach(id=>document.getElementById(id).textContent=state.points);
+ ['topStreak','pStreak'].forEach(id=>document.getElementById(id).textContent=state.streak);
+ ['topLevel','homeLevel','pLevel'].forEach(id=>document.getElementById(id).textContent=level());
+ const progress=state.points%100;
+ document.getElementById('levelBar').style.width=progress+'%';
+ document.getElementById('levelText').textContent=progress+' / 100 баллов до следующего уровня';
+ document.getElementById('levelName').textContent=['Новичок','Ученик','Практик','Эксперт','Профи'][Math.min(4,level()-1)];
+ document.getElementById('homeSolved').textContent=state.solved;
+ document.getElementById('homeAccuracy').textContent=state.solved?Math.round(state.correct/state.solved*100)+'%':'—';
+ document.getElementById('homeToday').textContent=state.history.filter(x=>x.date===today()).length;
+ document.getElementById('pSolved').textContent=state.solved;
+ document.getElementById('pAccuracy').textContent=state.solved?Math.round(state.correct/state.solved*100)+'%':'—';
+ document.getElementById('pBest').textContent=state.correct;
+ document.getElementById('history').innerHTML=state.history.length?state.history.slice().reverse().slice(0,20).map(h=>`<div class="taskrow"><div><b>${h.title}</b><small>${h.date} · ${h.ok?'Верно':'Неверно'}</small></div><b style="color:${h.ok?'var(--accent2)':'var(--red)'}">${h.ok?'+'+h.earned:'0'} баллов</b></div>`).join(''):'<p class="muted">Пока нет решений. Самое время начать!</p>';
+ document.getElementById('favoritesCount').textContent=state.favorites.length;
+ renderWeeklyStats();
+}
+function localDateKey(date){const y=date.getFullYear(),m=String(date.getMonth()+1).padStart(2,'0'),d=String(date.getDate()).padStart(2,'0');return `${y}-${m}-${d}`;}
+function renderWeeklyStats(){
+ const host=document.getElementById('weeklyStats');if(!host)return;
+ const base=new Date(today()+'T12:00:00');
+ const days=[];
+ for(let offset=6;offset>=0;offset--){const d=new Date(base);d.setDate(base.getDate()-offset);const key=localDateKey(d);const count=state.history.filter(item=>item.date===key&&item.ok===true).length;days.push({key,count,label:['Вс','Пн','Вт','Ср','Чт','Пт','Сб'][d.getDay()],isToday:offset===0});}
+ const max=Math.max(1,...days.map(d=>d.count));const total=days.reduce((sum,d)=>sum+d.count,0);
+ document.getElementById('weekTotal').textContent=total+' верно за 7 дней';
+ host.innerHTML=days.some(d=>d.count)?days.map(d=>`<div class="week-day ${d.isToday?'today':''}" title="${d.key}: ${d.count} попыток"><span class="week-count">${d.count||''}</span><div class="week-track"><i class="week-fill" style="height:${d.count?Math.max(7,d.count/max*100):3}%"></i></div><span class="week-label">${d.label}</span></div>`).join(''):'<div class="week-empty">За последние 7 дней пока нет верных решений. Реши задание правильно — график появится здесь.</div>';
+}
+function switchTab(id){
+ document.querySelectorAll('.tabpage').forEach(x=>x.classList.add('hidden'));
+ document.getElementById(id).classList.remove('hidden');
+ document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));
+ if(id==='practice')renderTask();
+ if(id==='topics')renderTopics();
+ if(id==='progress')renderStats();
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
+
+function populateTopics(){
+ const topics=[...new Set(tasks.map(t=>t.topic))];
+ document.getElementById('topicFilter').innerHTML='<option value="all">Все темы</option>'+topics.map(t=>`<option value="${t}">${t}</option>`).join('');
+}
+let favoritesOnly=false;
+function normalizeSearch(value){return String(value||'').toLocaleLowerCase('ru-RU').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();}
+function filterTasks(){
+ const ex=document.getElementById('examFilter').value, tp=document.getElementById('topicFilter').value, df=document.getElementById('difficultyFilter').value;
+ const query=normalizeSearch(document.getElementById('taskSearch').value);
+ filtered=tasks.filter(t=>{
+  const matchesFilters=(ex==='all'||t.exam===ex)&&(tp==='all'||t.topic===tp)&&(df==='all'||t.difficulty===df);
+  const matchesSearch=!query||normalizeSearch([t.id,t.exam,t.topic,t.difficulty,t.q,t.a,...(t.opts||[])].join(' ')).includes(query);
+  const matchesFavorites=!favoritesOnly||state.favorites.includes(t.id);
+  return matchesFilters&&matchesSearch&&matchesFavorites;
+ });
+ current=0;selected=null;selectedChoiceIndex=null;renderTask();
+}
+['examFilter','topicFilter','difficultyFilter'].forEach(id=>document.getElementById(id).addEventListener('change',filterTasks));
+document.getElementById('taskSearch').addEventListener('input',filterTasks);
+document.getElementById('favoritesFilter').addEventListener('click',()=>{favoritesOnly=!favoritesOnly;const b=document.getElementById('favoritesFilter');b.classList.toggle('active',favoritesOnly);b.setAttribute('aria-pressed',String(favoritesOnly));b.innerHTML=(favoritesOnly?'★':'☆')+' Только избранные <span id="favoritesCount">'+state.favorites.length+'</span>';filterTasks();});
+function toggleFavorite(taskId){
+ const id=Number(taskId);if(!tasks.some(t=>t.id===id))return;
+ if(state.favorites.includes(id))state.favorites=state.favorites.filter(x=>x!==id);else state.favorites.push(id);
+ save();renderTask();
+}
+
+function renderTask(){
+ const t=filtered[current], list=document.getElementById('taskList');
+ document.getElementById('listCount').textContent=filtered.length+' заданий';
+ document.getElementById('positionText').textContent=filtered.length?(current+1)+' из '+filtered.length:'0 из 0';
+ document.querySelector('[onclick="prevTask()"]').disabled=current<=0||!t;
+ document.querySelector('[onclick="nextTask()"]').disabled=!t||current>=filtered.length-1;
+ if(!t){
+  document.getElementById('questionText').textContent='По выбранным фильтрам заданий нет. Измени фильтры.';
+  document.getElementById('answerArea').innerHTML='';
+  document.getElementById('currentTaskActions').innerHTML='';
+  document.getElementById('feedback').className='feedback';
+  list.innerHTML='<p class="muted">Нет заданий для выбранных фильтров.</p>';
+  return;
+ }
+ document.getElementById('taskNumber').textContent='Задание №'+t.id;
+ document.getElementById('taskExam').textContent=t.exam;
+ document.getElementById('taskTopic').textContent=t.topic;
+ document.getElementById('taskDifficulty').textContent=t.difficulty;
+ document.getElementById('taskReward').textContent='+'+t.points+' баллов';
+ document.getElementById('questionText').textContent=t.q;
+ document.getElementById('currentTaskActions').innerHTML=`<button type="button" class="favorite-btn current-favorite ${state.favorites.includes(t.id)?'is-favorite':''}" data-favorite="${t.id}" aria-label="${state.favorites.includes(t.id)?'Убрать из избранного':'Добавить в избранное'}" title="${state.favorites.includes(t.id)?'Убрать из избранного':'Добавить в избранное'}">${state.favorites.includes(t.id)?'★':'☆'}</button><button type="button" class="study-btn task-study" data-task-id="${t.id}">▤ Изучить тему по этому заданию</button><span class="muted" style="font-size:12px">Подробный урок с объяснениями и примерами</span>`;
+ const done=state.done[t.id];selected=null;selectedChoiceIndex=null;
+ if(t.type==='choice'){
+  document.getElementById('answerArea').innerHTML=`<div class="options">${t.opts.map((o,i)=>`<button type="button" class="option" data-choice="${i}" ${done?'disabled':''}>${o}</button>`).join('')}</div><button type="button" id="checkBtn" ${done?'disabled':''}>Проверить ответ</button>`;
+ }else{
+  document.getElementById('answerArea').innerHTML=`<div class="answerbox"><input id="answerInput" autocomplete="off" placeholder="Введи ответ" ${done?'disabled':''}><button type="button" id="checkBtn" ${done?'disabled':''}>Проверить ответ</button></div>`;
+ }
+ const fb=document.getElementById('feedback');
+ fb.className='feedback';
+ if(done){fb.className='feedback '+(done.ok?'good':'bad');fb.innerHTML=(done.ok?'✓ Уже решено верно. ':'✕ Уже решено. Правильный ответ: <b>'+t.a+'</b>. ')+t.ex;}
+ list.innerHTML=filtered.length?filtered.map((x,i)=>`<div class="taskrow"><div><b>№${x.id}. ${x.topic}</b><small>${x.exam} · ${x.difficulty} · ${x.points} баллов</small></div><div class="row-actions"><button type="button" class="favorite-btn ${state.favorites.includes(x.id)?'is-favorite':''}" data-favorite="${x.id}" aria-label="${state.favorites.includes(x.id)?'Убрать из избранного':'Добавить в избранное'}" title="${state.favorites.includes(x.id)?'Убрать из избранного':'Добавить в избранное'}">${state.favorites.includes(x.id)?'★':'☆'}</button><button type="button" class="study-btn task-study" data-task-id="${x.id}">Изучить тему</button><button type="button" class="secondary task-open" data-index="${i}">${state.done[x.id]?'Просмотреть':'Открыть'}</button></div></div>`).join(''):'<p class="muted">Ничего не найдено. Попробуй изменить запрос или фильтры.</p>';
+}
+function checkAnswer(){
+ const t=filtered[current];if(!t)return;
+ if(state.done[t.id]){showFeedback('Это задание уже засчитано. Перейди к следующему заданию.','bad');return;}
+ let ok=false;
+ if(t.type==='choice'){
+  if(selectedChoiceIndex===null){showFeedback('Сначала выбери вариант ответа.','bad');return;}
+  const correctIndex=t.opts.findIndex(option=>normalizeAnswer(option)===normalizeAnswer(t.a));
+  ok=correctIndex>=0 && selectedChoiceIndex===correctIndex;
+ }else{
+  const val=document.getElementById('answerInput')?.value||'';
+  if(normalizeAnswer(val)===''){showFeedback('Сначала введи ответ.','bad');return;}
+  ok=normalizeAnswer(val)===normalizeAnswer(t.a);
+ }
+ state.solved++;
+ if(ok){
+  state.correct++;state.points+=t.points;state.done[t.id]={ok:true};
+  const d=today();
+  if(state.lastDay!==d){const yesterday=new Date(Date.now()-86400000).toISOString().slice(0,10);state.streak=state.lastDay===yesterday?state.streak+1:1;state.lastDay=d;}
+ }
+ state.history.push({title:'Задание №'+t.id+' · '+t.topic,ok,earned:ok?t.points:0,date:today()});
+ save();
+ renderTask();
+ showFeedback(ok?'✓ Верно! '+t.ex:'✕ Это пока неверно. Правильный ответ: '+t.a+'. '+t.ex,ok?'good':'bad');
+}
+function showFeedback(message,kind){const fb=document.getElementById('feedback');fb.textContent=message;fb.className='feedback '+kind;}
+function nextTask(){if(current<filtered.length-1){current++;renderTask();document.getElementById('questionText').scrollIntoView({behavior:'smooth',block:'center'});}}
+function prevTask(){if(current>0){current--;renderTask();document.getElementById('questionText').scrollIntoView({behavior:'smooth',block:'center'});}}
+
+const taskLessons={
+1:{title:'Как считать единицы в двоичной записи числа',lead:'Разберём, как переводить десятичное число в двоичную систему и безошибочно считать в записи нули и единицы.',goal:'Научиться получать двоичную запись числа и проверять, сколько в ней единиц.',sections:[
+['1. Что такое двоичная система','Компьютер представляет данные с помощью двух символов: 0 и 1. Поэтому система счисления с основанием 2 называется двоичной. В десятичной системе мы используем десять цифр — от 0 до 9.','В двоичной записи 1011₂ есть четыре разряда. Индекс ₂ показывает основание системы, а не часть самого числа.'],
+['2. Как перевести число в двоичную систему','Удобный способ — делить исходное десятичное число на 2. После каждого деления записывай остаток: он всегда равен 0 или 1. Продолжай, пока частное не станет нулём. Затем прочитай остатки снизу вверх.','13 : 2 = 6, остаток 1; 6 : 2 = 3, остаток 0; 3 : 2 = 1, остаток 1; 1 : 2 = 0, остаток 1. Читаем остатки снизу вверх: 1101₂.'],
+['3. Как посчитать единицы','Когда двоичная запись уже получена, не нужно переводить её обратно. Просто посчитай, сколько раз встречается цифра 1. Можно отмечать единицы по одной, чтобы не пропустить разряд.','1101₂: первая цифра — 1, вторая — 1, третья — 0, четвёртая — 1. Всего три единицы.'],
+['4. Алгоритм решения','Сначала переведи число из десятичной системы в двоичную делением на 2. Запиши остатки в столбик. Прочитай их снизу вверх. Посчитай только цифры 1. В конце проверь, что двоичная запись действительно даёт исходное число.'],
+['5. Проверка обратным переводом','Каждый разряд справа налево имеет вес 1, 2, 4, 8, 16 и так далее. Умножь цифры на их веса и сложи результаты.','1101₂ = 1·8 + 1·4 + 0·2 + 1·1 = 13₁₀. Значит, перевод выполнен верно.'],
+['6. Типичные ошибки','Не читай остатки сверху вниз — так получится обратная запись. Не считай нули как единицы. Не забывай, что справа находится разряд с весом 1. Если в условии просят именно количество единиц, ответом будет число символов 1, а не само двоичное число.']]},
+2:{title:'Как находить объём сообщения в байтах',lead:'Научимся переводить биты в байты и рассчитывать объём текста, когда известно, сколько бит занимает один символ.',goal:'Понять связь между битом, байтом и количеством символов в сообщении.',sections:[
+['1. Бит и байт — самые важные единицы','Бит — минимальная единица информации. Он может принимать одно из двух значений: 0 или 1. Байт состоит из восьми битов. Это правило нужно помнить для большинства школьных задач на объём информации.','1 байт = 8 бит. Поэтому 96 бит — это 96 : 8 = 12 байт.'],
+['2. Как найти объём сообщения','Если каждый символ занимает одинаковое количество бит, общий объём равен произведению количества символов на объём одного символа. Сначала получаем ответ в битах, затем переводим в байты, если это требуется.','12 символов × 8 бит = 96 бит. 96 : 8 = 12 байт.'],
+['3. Универсальная формула','Обозначим количество символов буквой K, а размер одного символа — I. Тогда объём в битах равен K × I. Чтобы перевести биты в байты, результат раздели на 8.','Vбайт = K × Iбит / 8. Формулу применяем, только если I дано в битах.'],
+['4. Пошаговый алгоритм','1) Найди в условии число символов. 2) Найди, сколько бит занимает один символ. 3) Умножь эти числа — получишь объём в битах. 4) Если спрашивают байты, раздели на 8. 5) Проверь единицы измерения в ответе.'],
+['5. Как не перепутать единицы','При переводе битов в байты делим на 8. При переводе байтов в биты умножаем на 8. Если размер одного символа уже дан в байтах, повторно делить на 8 не нужно.','Например, 7 символов по 2 байта: 7 × 2 = 14 байт. Деление на 8 здесь не требуется.'],
+['6. Частые ошибки','Главная ошибка — умножить количество символов на 8, получить биты и забыть перевести их в байты. Также внимательно различай «бит» и «байт»: это не одно и то же. Смотри, в каких единицах задан размер символа и в каких единицах нужен ответ.']]},
+3:{title:'Логическая операция ИЛИ и таблица истинности',lead:'Разберём, как работают логические значения ИСТИНА и ЛОЖЬ, и почему для операции ИЛИ достаточно одного истинного условия.',goal:'Научиться вычислять простые логические выражения и читать таблицу истинности.',sections:[
+['1. Что такое логическое высказывание','Логическое высказывание — это утверждение, которое можно оценить как истинное или ложное. В информатике часто используют обозначения 1 для ИСТИНЫ и 0 для ЛОЖИ.','«5 больше 3» — ИСТИНА (1). «2 больше 7» — ЛОЖЬ (0).'],
+['2. Как работает ИЛИ','Результат операции ИЛИ истинен, если истинно хотя бы одно из двух высказываний. Ложь получится только в одном случае: когда оба высказывания ложны.','0 ИЛИ 0 = 0; 0 ИЛИ 1 = 1; 1 ИЛИ 0 = 1; 1 ИЛИ 1 = 1.'],
+['3. Таблица истинности','Таблица истинности показывает результат операции для всех возможных сочетаний входных значений. Для двух переменных A и B существует четыре сочетания: 00, 01, 10 и 11. Для ИЛИ результат будет 0, 1, 1 и 1 соответственно.'],
+['4. Разбираем задание по шагам','1) Выпиши значения A и B. 2) Замени слова ИСТИНА и ЛОЖЬ на 1 и 0, если так удобнее. 3) Посмотри на операцию между переменными. 4) Для ИЛИ проверь, есть ли хотя бы одна единица. 5) Запиши результат словами или цифрой — как требует условие.','Если A = ЛОЖЬ (0), а B = ИСТИНА (1), то 0 ИЛИ 1 = 1, то есть ИСТИНА.'],
+['5. Не путай ИЛИ и И','Для И результат будет истинным, только когда истинны оба высказывания. Для ИЛИ достаточно хотя бы одного истинного. Это самая важная разница между двумя операциями.','A=1, B=0: операция И даёт 0, а операция ИЛИ даёт 1.'],
+['6. Частые ошибки','Не думай, что ИЛИ требует истинности обоих условий — это правило операции И. Если одно из значений истинно, результат ИЛИ уже будет истинным. Не перепутай порядок значений в условии.']]},
+4:{title:'Как решать задачи на алгоритмы движения',lead:'Научимся переводить описание действий исполнителя в простое вычисление: сколько шагов, повторений и клеток он прошёл.',goal:'Определять общий путь исполнителя по числу одинаковых шагов.',sections:[
+['1. Что такое исполнитель и команда','Исполнитель — объект, который выполняет команды по заданному правилу. Например, робот может двигаться по клетчатому полю, поворачивать и повторять команды. В задаче важно понять, что означает один шаг.','Если один шаг перемещает исполнителя на 3 клетки, то после одного шага пройдено 3 клетки.'],
+['2. Повторение одинакового действия','Если исполнитель каждый раз проходит одинаковое расстояние, общий путь можно найти умножением. Умножаем длину одного шага на количество повторений.','4 одинаковых шага по 3 клетки: 3 + 3 + 3 + 3 = 12, или 4 × 3 = 12 клеток.'],
+['3. Как решать по условию','Найди, сколько раз повторяется команда. Затем найди, какое расстояние соответствует одному выполнению. Умножь количество повторений на длину одного шага. В ответе обязательно укажи ту единицу, которую использует задача.'],
+['4. Если команды разные','Если исполнитель проходит разные расстояния, нельзя сразу умножать одно число на общее количество команд. Нужно отдельно посчитать каждый участок, а затем сложить их.','Например: 2 шага по 3 клетки и 1 шаг на 5 клеток: 2 × 3 + 5 = 11 клеток.'],
+['5. Проверка результата','Можно заменить умножение повторным сложением. Если четыре раза пройти по три клетки, сумма должна быть 3 + 3 + 3 + 3. Это помогает проверить, что ты не перепутал количество шагов с длиной одного шага.'],
+['6. Типичные ошибки','Не складывай число шагов и длину шага. Не забывай, что «4 шага по 3 клетки» означает четыре повторения расстояния 3. Если в условии есть повороты, они сами по себе не увеличивают путь, если исполнитель остаётся на месте во время поворота.']]},
+5:{title:'Перевод десятичного числа в двоичную систему',lead:'Разберём надёжный способ перевода десятичного числа в двоичное через последовательное деление на два.',goal:'Самостоятельно переводить целые числа из десятичной системы в двоичную.',sections:[
+['1. Что означают основания систем','В десятичной системе основание равно 10, поэтому используются цифры 0–9. В двоичной системе основание равно 2, используются только 0 и 1. Одно и то же количество можно записать по-разному в разных системах.'],
+['2. Метод последовательного деления','Делим исходное число на 2. Записываем остаток. Частное снова делим на 2. Продолжаем, пока частное не станет равным 0. Остатки читаем снизу вверх — именно так получается двоичная запись.','25 : 2 = 12 ост. 1; 12 : 2 = 6 ост. 0; 6 : 2 = 3 ост. 0; 3 : 2 = 1 ост. 1; 1 : 2 = 0 ост. 1. Ответ: 11001₂.'],
+['3. Почему остатки читаются снизу вверх','Первый остаток показывает самый младший двоичный разряд — тот, что находится справа. Следующий остаток становится разрядом левее. Поэтому при записи результата порядок остатков нужно перевернуть.'],
+['4. Пошаговый алгоритм для любого числа','1) Запиши число. 2) Раздели его на 2 нацело и отдельно запиши остаток. 3) Продолжай делить полученное частное. 4) Остановись, когда частное станет нулём. 5) Прочитай все остатки снизу вверх. 6) Проверь перевод обратным вычислением.'],
+['5. Проверка через степени двойки','Справа налево разряды двоичной записи имеют веса 1, 2, 4, 8, 16, 32 и так далее. Умножай каждую цифру на вес её разряда и складывай.','11001₂ = 1·16 + 1·8 + 0·4 + 0·2 + 1·1 = 25₁₀.'],
+['6. Ошибки, которых легко избежать','Не забывай записывать каждый остаток, включая нулевой. Не останавливайся, когда частное стало единицей: нужно разделить ещё раз. Не читай остатки в том порядке, в котором они получены.']]},
+6:{title:'Операция НЕ и выражения со скобками',lead:'Поймём, как работает отрицание НЕ, как сначала вычислять выражение в скобках и как получить итоговую истину или ложь.',goal:'Вычислять логические выражения с операциями И, ИЛИ и НЕ.',sections:[
+['1. Значения ИСТИНА и ЛОЖЬ','Любое простое логическое условие имеет одно из двух значений: ИСТИНА или ЛОЖЬ. В таблицах их часто обозначают единицей и нулём. Логические операции изменяют или объединяют эти значения.'],
+['2. Как работает НЕ','Операция НЕ называется отрицанием. Она меняет значение на противоположное: НЕ ИСТИНА = ЛОЖЬ, НЕ ЛОЖЬ = ИСТИНА.','Если A = 1, то НЕ A = 0. Если A = 0, то НЕ A = 1.'],
+['3. Сначала вычисляем скобки','Если выражение записано в скобках, сначала найди значение выражения внутри скобок. Только после этого выполняй внешнюю операцию. Для выражения НЕ(A И B) сначала вычисляем A И B, а потом меняем результат на противоположный.'],
+['4. Разбор похожего примера','Пусть A = ИСТИНА, B = ЛОЖЬ. Сначала вычислим A И B: операция И требует, чтобы оба значения были истинными, поэтому результат ЛОЖЬ. Теперь применим НЕ: НЕ ЛОЖЬ = ИСТИНА.','НЕ(ИСТИНА И ЛОЖЬ) = НЕ(ЛОЖЬ) = ИСТИНА.'],
+['5. Алгоритм решения','1) Перепиши значения переменных. 2) Найди выражение в самых внутренних скобках. 3) Вычисли И или ИЛИ. 4) Примени НЕ к тому фрагменту, над которым оно стоит. 5) Если операций несколько, продолжай по структуре скобок до одного итогового значения.'],
+['6. Частые ошибки','Не применяй НЕ до вычисления выражения в скобках, если скобки стоят после него. Не меняй значения отдельных переменных без необходимости: НЕ(A И B) — это отрицание всего результата A И B, а не просто НЕ A и НЕ B.']]},
+7:{title:'Мощность алфавита и количество бит на символ',lead:'Узнаем, как определить минимальное количество бит, необходимое для кодирования одного символа алфавита.',goal:'Находить минимальное целое число i, для которого 2 в степени i не меньше количества символов.',sections:[
+['1. Что такое мощность алфавита','Мощность алфавита — это количество различных символов, которые можно использовать. Например, если в наборе есть 16 разных знаков, мощность алфавита равна 16.'],
+['2. Почему появляются степени двойки','Один бит имеет два состояния: 0 или 1. Два бита дают четыре комбинации: 00, 01, 10, 11. Три бита дают восемь комбинаций. Каждое добавление бита удваивает число доступных кодов.','1 бит → 2 кода; 2 бита → 4 кода; 3 бита → 8 кодов; 4 бита → 16 кодов.'],
+['3. Главное неравенство','Если алфавит содержит N символов, количество бит i должно быть таким, чтобы 2ⁱ ≥ N. Нужно найти наименьшее целое i, которое выполняет это условие. Не выбирай число бит «на глаз» — проверяй степени двойки.'],
+['4. Пример решения','Для алфавита из 16 символов проверяем степени двойки: 2³ = 8 — недостаточно, потому что 8 меньше 16. 2⁴ = 16 — уже достаточно. Значит, на один символ требуется 4 бита.','Ответ: i = 4, потому что 2⁴ = 16.'],
+['5. Алгоритм','1) Выпиши мощность алфавита N. 2) Вспомни ряд: 2, 4, 8, 16, 32, 64, 128… 3) Найди первую степень двойки, которая не меньше N. 4) Показатель этой степени и будет ответом.'],
+['6. Типичные ошибки','Если N равно 9, трёх бит недостаточно: 2³ = 8. Нужно 4 бита, потому что 2⁴ = 16. Если мощность алфавита уже является точной степенью двойки, дополнительный бит не нужен.']]},
+8:{title:'Как пошагово выполнять команды с переменными',lead:'Разберём присваивание, изменение переменных и способ аккуратно отслеживать значение после каждой команды.',goal:'Выполнять последовательность команд и не путать старое и новое значение переменной.',sections:[
+['1. Что такое переменная','Переменная — это именованное место, в котором хранится значение. Например, запись x = 2 означает, что сейчас в переменной x хранится число 2.'],
+['2. Что означает присваивание','Команда x := x * 3 означает: возьми текущее значение x, умножь его на 3 и сохрани новый результат обратно в x. Правая часть вычисляется первой, затем результат записывается в переменную. Это команда изменения значения, а не математическое уравнение.','Было x = 2. Команда x := x * 3. Считаем 2 × 3 = 6. Теперь x = 6.'],
+['3. Выполняем команды строго по порядку','После каждой команды значение переменной может измениться. Следующая команда использует уже обновлённое значение, а не самое первое. Поэтому полезно записывать промежуточные результаты в столбик или таблицу.','Начало: x = 2. После x := x * 3 получаем 6. После x := x + 4 получаем 10.'],
+['4. Таблица отслеживания','Сделай две колонки: «Команда» и «Новое значение x». Записывай строку после каждой команды. Такой способ особенно полезен, если в задании несколько переменных или много действий.'],
+['5. Алгоритм решения','1) Найди начальные значения всех переменных. 2) Прочитай первую команду. 3) Подставь текущее значение в правую часть. 4) Вычисли результат и обнови переменную. 5) Перейди к следующей команде. 6) После последней команды выпиши нужное значение.'],
+['6. Частые ошибки','Не воспринимай x := x + 4 как уравнение, которое нужно решить. Не используй начальное значение после того, как переменная уже изменилась. Не выполняй команды в обратном порядке.']]},
+9:{title:'Оператор равенства == в Python',lead:'Разберём разницу между присваиванием = и сравнением ==, а также научимся читать простые выражения Python.',goal:'Понимать, какой оператор записывает значение в переменную, а какой проверяет равенство.',sections:[
+['1. Два похожих, но разных знака','В Python один знак равенства = используется для присваивания: он помещает значение в переменную. Два знака == используются для сравнения: программа проверяет, равны ли значения слева и справа.'],
+['2. Присваивание =','Когда ты пишешь x = 5, переменная x получает значение 5. Это команда, которая изменяет или задаёт значение переменной. Она сама по себе не отвечает «верно» или «неверно».','x = 5  — теперь в переменной x хранится число 5.'],
+['3. Сравнение ==','Выражение x == 5 проверяет, равно ли текущее значение x числу 5. Результат сравнения — логическое значение True или False.','Если x = 5, то x == 5 даёт True. Если x = 3, то x == 5 даёт False.'],
+['4. Другие операторы сравнения','== означает равно; != — не равно; > — больше; < — меньше; >= — больше или равно; <= — меньше или равно. Они не присваивают значения, а проверяют условие.'],
+['5. Как отвечать на подобные вопросы','Если спрашивают, какой оператор проверяет равенство, ищи ==. Если спрашивают, как записать значение в переменную, нужен =. Если спрашивают, как проверить, что значения различаются, используется !=.'],
+['6. Частые ошибки','Не выбирай = для проверки равенства. Не путай == и !=. Помни: сравнение возвращает True или False, а присваивание записывает значение в переменную.']]},
+10:{title:'Расчёт объёма строки, если символ занимает несколько байт',lead:'Научимся считать объём текста, когда размер каждого символа задан сразу в байтах.',goal:'Умножать количество символов на размер одного символа и правильно указывать единицу измерения.',sections:[
+['1. Из чего складывается объём текста','Если каждый символ имеет одинаковый размер, весь текст занимает сумму размеров всех символов. Для одинаковых символов это удобно считать умножением: количество символов × размер одного символа.'],
+['2. Если размер дан в байтах','Когда условие говорит, что один символ занимает 2 байта, размер уже указан в байтах. Поэтому умножаем количество символов на 2 и сразу получаем байты. Переводить результат из битов не требуется.','7 символов × 2 байта = 14 байт.'],
+['3. Если размер дан в битах','Если один символ занимает 16 бит, а в условии просят байты, сначала найди объём в битах, а затем раздели на 8. Не выполняй этот шаг, когда исходный размер уже дан в байтах.','7 символов × 16 бит = 112 бит. 112 : 8 = 14 байт.'],
+['4. Пошаговый алгоритм','1) Посчитай количество символов. 2) Посмотри, в чём измеряется размер одного символа. 3) Умножь количество символов на размер одного символа. 4) Если нужно, переведи единицы. 5) Запиши число и правильную единицу измерения.'],
+['5. Как проверить себя','Представь, что выписываешь размер каждого символа отдельно и складываешь. Для семи символов по два байта получится 2 + 2 + 2 + 2 + 2 + 2 + 2 = 14 байт. Умножение даёт тот же результат быстрее.'],
+['6. Типичные ошибки','Не дели байты на 8 повторно. Не забывай умножать на количество всех символов. Проверь, включаются ли пробелы и знаки препинания в количество символов, если это оговорено условием.']]},
+11:{title:'Перевод двоичного числа в десятичную систему',lead:'Разберём позиционный принцип: каждый разряд двоичного числа имеет вес — степень двойки.',goal:'Переводить двоичную запись в десятичное число с помощью разрядов и степеней двойки.',sections:[
+['1. Почему важны разряды','В позиционной системе значение цифры зависит от её места. В двоичной системе справа налево разряды имеют веса 2⁰, 2¹, 2², 2³ и так далее. То есть 1, 2, 4, 8, 16…'],
+['2. Правило перевода','Каждую цифру двоичной записи умножь на вес её разряда, затем сложи все результаты. Цифра 0 даёт ноль, а цифра 1 добавляет вес соответствующего разряда.','1011₂ = 1·8 + 0·4 + 1·2 + 1·1 = 11₁₀.'],
+['3. Разбираем число по позициям','Начинай нумерацию справа с нуля. Для числа 1011 справа налево: разряд 0 имеет вес 1, разряд 1 — вес 2, разряд 2 — вес 4, разряд 3 — вес 8. Затем умножь каждую цифру на её вес.'],
+['4. Пошаговый алгоритм','1) Перепиши двоичное число. 2) Подпиши под цифрами степени двойки справа налево: 1, 2, 4, 8… 3) Умножь каждую цифру на вес. 4) Сложи полученные значения. 5) Запиши ответ в десятичной системе.'],
+['5. Проверка через сумму весов','Можно сложить только те веса, под которыми стоит единица. Для 1011₂ это 8 + 2 + 1 = 11. Так часто быстрее, чем записывать умножение на ноль.','1011₂ = 8 + 2 + 1 = 11₁₀.'],
+['6. Частые ошибки','Не начинай нумерацию разрядов с единицы: справа всегда степень ноль. Не перепутай порядок весов. Нули не добавляют значения, но их разряды всё равно важны для правильного расположения остальных цифр.']]},
+12:{title:'Устройства ввода и вывода информации',lead:'Научимся различать устройства, с помощью которых компьютер получает информацию от человека, и устройства, которые показывают или передают результат.',goal:'Определять назначение распространённых устройств компьютера.',sections:[
+['1. Что такое устройство ввода','Устройство ввода передаёт информацию в компьютер. С его помощью пользователь вводит текст, команды, изображение, звук или другие данные.','Клавиатура вводит текст и команды. Мышь передаёт движения и нажатия. Микрофон вводит звук.'],
+['2. Что такое устройство вывода','Устройство вывода показывает или воспроизводит информацию, которую обработал компьютер. Пользователь получает результат работы программы через экран, звук или печать.','Монитор показывает изображение; принтер печатает документ; колонки воспроизводят звук.'],
+['3. Как запомнить разницу','Задай себе вопрос: информация поступает В компьютер или ИЗ компьютера? Если пользователь передаёт данные компьютеру — это ввод. Если компьютер сообщает результат пользователю — это вывод.'],
+['4. Разбираем типичные устройства','Клавиатура — ввод текста. Сканер — ввод изображения с бумаги. Микрофон — ввод звука. Монитор — вывод изображения. Принтер — вывод на бумагу. Колонки и наушники — вывод звука. Сенсорный экран может выполнять обе роли: показывать изображение и принимать касания.'],
+['5. Алгоритм ответа на тест','1) Прочитай название устройства. 2) Вспомни, что оно делает. 3) Определи направление информации. 4) Сравни с формулировкой вопроса. Если спрашивают устройство ввода текста, выбирай клавиатуру.'],
+['6. Частые ошибки','Не путай принтер и сканер: принтер выводит на бумагу, сканер вводит изображение в компьютер. Монитор — устройство вывода, а не ввода. Учитывай конкретную функцию, о которой спрашивают.']]}
+};
+function openStudy(taskId){
+ const t=tasks.find(x=>x.id===Number(taskId)); if(!t)return;
+ const lesson=taskLessons[t.id]; if(!lesson)return;
+ window.studyReturnTab='practice';
+ document.querySelectorAll('.tabpage').forEach(x=>x.classList.add('hidden'));
+ document.getElementById('studyPage').classList.remove('hidden');
+ document.getElementById('studyTitle').textContent=lesson.title;
+ document.getElementById('studyLead').textContent=lesson.lead;
+ document.getElementById('studyMeta').innerHTML=`<span class="tag">Задание №${t.id}</span><span class="tag">${t.exam}</span><span class="tag">${t.topic}</span><span class="tag">${t.difficulty}</span>`;
+ const blocks=lesson.sections.map((sec,i)=>`<article class="study-card" id="study-section-${i}"><div class="lesson-kicker">УРОК · ЧАСТЬ ${i+1}</div><h2>${sec[0]}</h2><p>${sec[1]}</p>${sec[2]?`<div class="study-example"><strong>Разберём на примере</strong><br>${sec[2].replace(/\n/g,'<br>')}</div>`:''}</article>`).join('');
+ const goal=`<article class="study-card"><div class="lesson-kicker">ЦЕЛЬ УРОКА</div><h2>Чему ты научишься</h2><p>${lesson.goal}</p></article>`;
+ const algorithm=`<article class="study-card"><div class="lesson-kicker">ЗАКРЕПИМ</div><h2>Проверь себя перед решением</h2><p>Закрой урок и попробуй своими словами объяснить, с чего начинается решение. Затем вернись к заданию. Если не получается, открой нужную часть урока ещё раз.</p><div class="study-check"><b>Подсказка:</b> не пытайся угадать ответ. Сначала определи, какое правило или действие проверяет условие, затем выполняй шаги по порядку.</div><div class="study-bottom"><button type="button" class="study-btn" data-back-to-task>Вернуться к заданию →</button></div></article>`;
+ document.getElementById('studyContent').innerHTML=goal+blocks+algorithm;
+ document.getElementById('studyOutline').innerHTML=lesson.sections.map((sec,i)=>`<p style="margin:9px 0"><a href="#study-section-${i}">${i+1}. ${sec[0].replace(/^\d+\.\s*/,'')}</a></p>`).join('');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function closeStudy(){document.getElementById('studyPage').classList.add('hidden');const tab=window.studyReturnTab||'practice';document.getElementById(tab).classList.remove('hidden');document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));window.scrollTo({top:0,behavior:'smooth'});}
+
+const lessons={
+ 'Системы счисления':{icon:'🔢',intro:'Система счисления — это способ записывать числа с помощью определённых цифр. Основа системы показывает, сколько разных цифр в ней используется.',sections:[['Главное правило','В десятичной системе основа равна 10, в двоичной — 2. В двоичной записи используются только цифры 0 и 1. Каждый разряд имеет вес — степень основания.'],['Перевод из двоичной в десятичную','Умножай каждую цифру на основание 2 в степени номера разряда. Счёт разрядов начинается справа с нуля.','1011₂ = 1·2³ + 0·2² + 1·2¹ + 1·2⁰ = 8 + 0 + 2 + 1 = 11₁₀'],['Перевод из десятичной в двоичную','Последовательно дели число на 2 и записывай остатки. Ответ — остатки снизу вверх.','25 : 2 = 12 ост. 1; 12 : 2 = 6 ост. 0; 6 : 2 = 3 ост. 0; 3 : 2 = 1 ост. 1; 1 : 2 = 0 ост. 1. Получаем 11001₂.'],['Как решать задания','1. Определи, из какой системы и в какую переводишь число. 2. Если переводишь в десятичную — распиши степени основания. 3. Если из десятичной — дели на основание и читай остатки снизу вверх. 4. Проверь результат обратным переводом.'],['Частые ошибки','Не начинай степени с единицы: крайний правый разряд — это степень 0. При делении остатки нужно читать в обратном порядке.']]},
+ 'Информация и кодирование':{icon:'📊',intro:'Информация в компьютере хранится и обрабатывается в виде битов — нулей и единиц. В заданиях часто нужно считать объём сообщения или размер алфавита.',sections:[['Единицы измерения','1 байт = 8 бит. Для перевода битов в байты раздели количество бит на 8, а для перевода байтов в биты умножь на 8.','1 байт = 8 бит; 1 Кбайт = 1024 байта (если в условии не указано иначе).'],['Объём текста','Если каждый символ занимает одинаковое число бит, объём сообщения равен количеству символов, умноженному на объём одного символа.','12 символов × 8 бит = 96 бит = 12 байт.'],['Мощность алфавита','Если алфавит содержит N символов, минимальное число бит на один символ i выбирают так, чтобы 2ⁱ ≥ N.','Для 16 символов: 2⁴ = 16, значит нужно 4 бита на символ.'],['Как решать задания','1. Выпиши число символов. 2. Найди объём одного символа или мощность алфавита. 3. Умножь количество символов на объём одного. 4. Переведи единицы измерения, если требуется.'],['Частые ошибки','Не путай биты и байты. Внимательно читай, спрашивают ли объём в битах или байтах. При поиске i проверь неравенство 2ⁱ ≥ N.']]},
+ 'Логика':{icon:'🧠',intro:'Логические выражения состоят из высказываний, которые могут быть истинными или ложными, и логических операций.',sections:[['Три основные операции','И — истина только когда оба высказывания истинны. ИЛИ — истина, когда хотя бы одно высказывание истинно. НЕ — меняет значение на противоположное.','И: 1 И 1 = 1; ИЛИ: 0 ИЛИ 1 = 1; НЕ 1 = 0.'],['Таблица истинности','Для двух переменных A и B выпиши все четыре сочетания: 0,0; 0,1; 1,0; 1,1. Затем вычисляй выражение по операциям.'],['Порядок действий','Сначала выполняй действия в скобках, затем НЕ, затем И, затем ИЛИ. Если в условии дан другой порядок или скобки, следуй им.'],['Как решать задания','1. Запиши значения переменных. 2. Найди действие в скобках. 3. Выполни НЕ, И и ИЛИ по порядку. 4. Сверь полученное значение с вариантами ответа.'],['Частые ошибки','ИЛИ не означает «оба сразу»: достаточно одного истинного значения. НЕ меняет только то выражение, к которому относится.']]},
+ 'Алгоритмы':{icon:'🧩',intro:'Алгоритм — точная последовательность команд, которая приводит к результату. В заданиях важно внимательно проследить порядок выполнения команд.',sections:[['Последовательность команд','Команды выполняются по порядку, сверху вниз. Если переменная меняется, используй её новое значение в следующих действиях.','x = 2; x = x × 3 → 6; x = x + 4 → 10.'],['Переменные и присваивание','Запись x := x + 1 означает: возьми текущее значение x, прибавь 1 и сохрани результат обратно в x. Это не уравнение.'],['Циклы и повторения','Если действие повторяется несколько раз, можно умножить результат одного шага на количество повторений — если каждый шаг одинаковый.','4 шага по 3 клетки: 4 × 3 = 12 клеток.'],['Как решать задания','1. Выпиши начальные значения. 2. Выполняй каждую команду строго по очереди. 3. Записывай новое значение после каждой команды. 4. Для повторяющихся действий проверь число повторений.'],['Частые ошибки','Не используй старое значение переменной после присваивания. Не пропускай команды и внимательно считай, сколько раз выполняется цикл.']]},
+ 'Программирование':{icon:'💻',intro:'Программирование — запись алгоритмов на языке, например Python. В заданиях часто проверяют операторы, переменные и условия.',sections:[['Присваивание и сравнение','В Python знак = присваивает значение переменной, а == проверяет, равны ли два значения.','x = 5  # присвоить; x == 5  # проверить равенство'],['Основные операторы сравнения','== равно; != не равно; > больше; < меньше; >= больше или равно; <= меньше или равно.'],['Условия','Конструкция if проверяет условие. Если оно истинно, выполняется один блок команд; иначе может выполниться блок else.','if x > 0:\n    print("Положительное")\nelse:\n    print("Ноль или отрицательное")'],['Как решать задания','1. Определи, что требуется: присваивание, сравнение или вычисление. 2. Пройди код сверху вниз. 3. Следи за значениями переменных. 4. Для условия сначала вычисли, истинно оно или ложно.'],['Частые ошибки','Не путай = и ==. В Python отступы важны: команды внутри if и else должны быть с отступом.']]}
+};
+function renderTopics(){
+ const topics=[...new Set(tasks.map(t=>t.topic))];
+ document.getElementById('topicCards').innerHTML=topics.map((t,i)=>`<div class="subject"><div class="lesson-kicker">МИНИ-КУРС ${String(i+1).padStart(2,'0')}</div><div class="subject-heading"><span class="icon-chip">${lessons[t]?.icon||'📚'}</span><b style="font-size:16px;margin:5px 0">${t}</b></div><small>${tasks.filter(x=>x.topic===t).length} заданий · теория и практика</small><p><button type="button" class="secondary topic-open" data-topic="${i}">Открыть тему →</button></p></div>`).join('');
+ document.getElementById('topicDetail').classList.add('hidden');
+}
+function openTopic(topic){
+ const data=lessons[topic]||{icon:'📚',intro:'Изучи основные понятия темы и закрепи их на практике.',sections:[['Как работать с темой','Внимательно прочитай условие, выдели известные данные и выполни решение по шагам.']]};
+ document.getElementById('lessonTitle').textContent=(data.icon||'📚')+' '+topic;document.getElementById('lessonTitle').dataset.topic=topic;
+ document.getElementById('lessonContent').innerHTML=`<p class="muted">${data.intro}</p>`+data.sections.map((sec,i)=>`<div class="lesson-block"><div class="lesson-kicker">${i===0?'ОСНОВЫ':i===data.sections.length-1?'ПАМЯТКА':'РАЗДЕЛ '+(i+1)}</div><h3>${sec[0]}</h3><p>${sec[1].replace(/\n/g,'<br>')}</p>${sec[2]?`<div class="lesson-example"><b>Пример:</b><br>${sec[2].replace(/\n/g,'<br>')}</div>`:''}</div>`).join('');
+ document.getElementById('topicDetail').classList.remove('hidden');
+ document.querySelectorAll('[data-topic-mode]').forEach(b=>b.classList.toggle('active',b.dataset.topicMode==='learn'));
+ document.getElementById('topicDetail').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function topicPractice(topic){
+ document.getElementById('examFilter').value='all';document.getElementById('topicFilter').value=topic;document.getElementById('difficultyFilter').value='all';filterTasks();switchTab('practice');
+}
+function startDaily(){const index=new Date().getDate()%tasks.length;filtered=[tasks[index]];current=0;switchTab('practice');}
+function exportProgress(){const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='moj-progress-informatika.json';a.click();URL.revokeObjectURL(url);}
+function resetProgress(){
+ const modal=document.getElementById('resetConfirm');
+ modal.classList.remove('hidden');
+ document.getElementById('cancelReset').focus();
+}
+function closeResetDialog(){document.getElementById('resetConfirm').classList.add('hidden');}
+function confirmResetProgress(){
+ state={...defaultState,history:[],done:{},favorites:[]};
+ favoritesOnly=false;document.getElementById('favoritesFilter').classList.remove('active');document.getElementById('favoritesFilter').setAttribute('aria-pressed','false');document.getElementById('favoritesFilter').innerHTML='☆ Только избранные <span id="favoritesCount">0</span>';document.getElementById('taskSearch').value='';
+ save();filterTasks();
+ renderTask();
+ closeResetDialog();
+ const button=document.querySelector('button[onclick=\"resetProgress()\"]');
+ if(button)button.focus();
+}
+document.getElementById('cancelReset').addEventListener('click',closeResetDialog);
+document.getElementById('confirmReset').addEventListener('click',confirmResetProgress);
+document.getElementById('resetConfirm').addEventListener('click',e=>{if(e.target.id==='resetConfirm')closeResetDialog();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('resetConfirm').classList.contains('hidden'))closeResetDialog();});
+document.addEventListener('click',e=>{
+ const favorite=e.target.closest('[data-favorite]');if(favorite){toggleFavorite(favorite.dataset.favorite);return;}
+ const study=e.target.closest('.task-study');if(study){openStudy(study.dataset.taskId);return;}
+ if(e.target.closest('#studyBack')||e.target.closest('#studyBackAside')||e.target.closest('[data-back-to-task]')){closeStudy();return;}
+ const choice=e.target.closest('[data-choice]');
+ if(choice){const t=filtered[current];if(!t||state.done[t.id])return;selectedChoiceIndex=Number(choice.dataset.choice);selected=t.opts[selectedChoiceIndex];document.querySelectorAll('.option').forEach(b=>b.classList.toggle('selected',b===choice));return;}
+ if(e.target.closest('#checkBtn')){checkAnswer();return;}
+ const open=e.target.closest('.task-open');if(open){current=Number(open.dataset.index);renderTask();document.getElementById('questionText').scrollIntoView({behavior:'smooth',block:'center'});return;}
+ const topic=e.target.closest('.topic-open');if(topic){const names=[...new Set(tasks.map(t=>t.topic))];openTopic(names[Number(topic.dataset.topic)]);return;}
+ const mode=e.target.closest('[data-topic-mode]');if(mode){if(mode.dataset.topicMode==='practice'){const title=document.getElementById('lessonTitle').dataset.topic;topicPractice(title);}else{document.querySelectorAll('[data-topic-mode]').forEach(b=>b.classList.toggle('active',b===mode));}return;}
+ if(e.target.closest('#backToTopics')){document.getElementById('topicDetail').classList.add('hidden');document.getElementById('topicCards').scrollIntoView({behavior:'smooth',block:'center'});return;}
+});
+document.getElementById('answerArea').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='answerInput')checkAnswer();});
+populateTopics();renderStats();renderTask();
+</script>
+</body>
+</html>
